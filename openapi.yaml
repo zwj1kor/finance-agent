@@ -1,0 +1,110 @@
+swagger: "2.0"
+info:
+  title: research-agent-api
+  description: API Gateway for research agent
+  version: 1.0.0
+
+host: finance-research-agent-bnwb9717.uc.gateway.dev
+
+x-google-endpoints:
+  - name: finance-research-agent-bnwb9717.uc.gateway.dev
+    allowCors: true
+
+schemes:
+  - https
+
+produces:
+  - application/json
+
+paths:
+  /health:
+    get:
+      operationId: health
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        deadline: 600
+      responses:
+        "200":
+          description: OK
+
+    options:
+      operationId: healthOptions
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      responses:
+        "200":
+          description: CORS preflight
+
+  /research:
+    post:
+      operationId: research
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        deadline: 600
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: body
+          description: Research request payload
+          required: true
+          schema:
+            type: object
+            properties:
+              query:
+                type: string
+            required:
+              - query
+      responses:
+        "200":
+          description: Success
+
+    options:
+      operationId: researchOptions
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      responses:
+        "200":
+          description: CORS preflight
+
+  /analyze:
+    post:
+      operationId: analyze
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        deadline: 600
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: body
+          description: Finance agent request payload
+          required: true
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              user_id:
+                type: string
+              session_id:
+                type: string
+            required:
+              - message
+      responses:
+        "200":
+          description: Success
+
+    options:
+      operationId: analyzeOptions
+      x-google-backend:
+        address: https://research-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+      responses:
+        "200":
+          description: CORS preflight
