@@ -1,7 +1,7 @@
 swagger: "2.0"
 info:
-  title: research-agent-api
-  description: API Gateway for research agent
+  title: finance-agent-api
+  description: API Gateway for finance agent
   version: 1.0.0
 
 host: finance-research-agent-bnwb9717.uc.gateway.dev
@@ -30,40 +30,6 @@ paths:
 
     options:
       operationId: healthOptions
-      x-google-backend:
-        address: https://research-agent-api-914025621211.us-central1.run.app
-        path_translation: APPEND_PATH_TO_ADDRESS
-      responses:
-        "200":
-          description: CORS preflight
-
-  /research:
-    post:
-      operationId: research
-      x-google-backend:
-        address: https://research-agent-api-914025621211.us-central1.run.app
-        path_translation: APPEND_PATH_TO_ADDRESS
-        deadline: 600
-      consumes:
-        - application/json
-      parameters:
-        - in: body
-          name: body
-          description: Research request payload
-          required: true
-          schema:
-            type: object
-            properties:
-              query:
-                type: string
-            required:
-              - query
-      responses:
-        "200":
-          description: Success
-
-    options:
-      operationId: researchOptions
       x-google-backend:
         address: https://research-agent-api-914025621211.us-central1.run.app
         path_translation: APPEND_PATH_TO_ADDRESS

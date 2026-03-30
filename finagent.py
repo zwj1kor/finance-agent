@@ -5,7 +5,7 @@ from google.adk.tools import url_context
 
 data_analyser_google_search_agent = LlmAgent(
   name='Data_Analyser_google_search_agent',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       'Agent specialized in performing Google searches.'
   ),
@@ -17,7 +17,7 @@ data_analyser_google_search_agent = LlmAgent(
 )
 data_analyser_url_context_agent = LlmAgent(
   name='Data_Analyser_url_context_agent',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       'Agent specialized in fetching content from URLs.'
   ),
@@ -29,7 +29,7 @@ data_analyser_url_context_agent = LlmAgent(
 )
 data_analyser = LlmAgent(
   name='data_analyser',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       'Agent that will do comprehensive analysis on the data provided by finance agent  '
   ),
@@ -42,7 +42,7 @@ data_analyser = LlmAgent(
 )
 finance_agent_google_search_agent = LlmAgent(
   name='Finance_agent_google_search_agent',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       'Agent specialized in performing Google searches.'
   ),
@@ -54,7 +54,7 @@ finance_agent_google_search_agent = LlmAgent(
 )
 finance_agent_url_context_agent = LlmAgent(
   name='Finance_agent_url_context_agent',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       'Agent specialized in fetching content from URLs.'
   ),
@@ -66,7 +66,7 @@ finance_agent_url_context_agent = LlmAgent(
 )
 root_agent = LlmAgent(
   name='Finance_agent',
-  model='gemini-3-pro-preview',
+  model='gemini-2.5-pro',
   description=(
       ' Agent that provides access to external data sources to retrieve real-time information and enhance responses with up-to-date, contextual knowledge.'
   ),
