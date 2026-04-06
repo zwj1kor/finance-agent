@@ -1,10 +1,12 @@
 import os
 import uuid
+import logging
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
 
 from google.adk.runners import Runner
@@ -12,6 +14,7 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
 load_dotenv()
+logger = logging.getLogger(__name__)
 
 PROJECT_ID = os.getenv("GOOGLE_CLOUD_PROJECT", "rbprj-100302")
 LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
@@ -45,7 +48,6 @@ class AnalyzeRequest(BaseModel):
 class AnalyzeResponse(BaseModel):
     session_id: str
     output_text: str
-    chunks: List[str]
 
 
 async def ensure_session(user_id: str, session_id: str) -> None:
@@ -84,12 +86,35 @@ allowed_origins = [
     if origin.strip()
 ]
 
+allowed_methods = [
+    method.strip().upper()
+    for method in os.getenv("CORS_ALLOW_METHODS", "GET,POST,OPTIONS").split(",")
+    if method.strip()
+]
+
+allowed_headers = [
+    header.strip()
+    for header in os.getenv("CORS_ALLOW_HEADERS", "*").split(",")
+    if header.strip()
+]
+
+trusted_hosts = [
+    host.strip()
+    for host in os.getenv("TRUSTED_HOSTS", "*").split(",")
+    if host.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins or ["*"],
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=allowed_methods or ["GET", "POST", "OPTIONS"],
+    allow_headers=allowed_headers or ["*"],
+)
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=trusted_hosts or ["*"],
 )
 
 
@@ -121,10 +146,10 @@ async def analyze(payload: AnalyzeRequest) -> AnalyzeResponse:
         return AnalyzeResponse(
             session_id=session_id,
             output_text="\n".join(chunks).strip(),
-            chunks=chunks,
         )
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+        logger.exception("Unhandled error in /analyze")
+        raise HTTPException(status_code=500, detail="Internal server error") from exc
 
 
 if __name__ == "__main__":
